@@ -42,39 +42,39 @@ export const gameData = [
     },
     {
         id: 2,
-        topic: "New Study Links Social Media Usage to Sleep Patterns in Teenagers",
-        sourceUrl: "https://www.thelancet.com/journals/lanchi/article/PIIS2352-4642(24)00120-3",
-        sourceTitle: "The Lancet: Adolescent Social Media and Sleep",
+        topic: "ICE Launches 'Operation Metro Surge' in Minneapolis-St. Paul",
+        sourceUrl: "https://www.pbs.org/newshour/politics/2000-federal-agents-sent-to-minneapolis-area-to-carry-out-largest-immigration-operation-ever-ice-says",
+        sourceTitle: "PBS: 2,000 Federal Agents Sent to Minneapolis",
         claims: [
             {
-                text: "Teenagers who use social media for more than 3 hours daily are twice as likely to report poor sleep quality.",
+                text: "ICE described Operation Metro Surge as the 'largest immigration operation ever' carried out by the agency.",
                 type: "true",
-                source: "The study of 12,000 teens found that those with 3+ hours of daily social media use had 2.1x higher odds of reporting poor sleep quality.",
-                explanation: "This accurately reflects the study's key finding."
+                source: "ICE Acting Director Todd Lyons called it the agency's 'largest immigration operation ever.'",
+                explanation: "This is a direct quote from ICE's Acting Director."
             },
             {
-                text: "The study was conducted across 8 countries with over 12,000 participants.",
+                text: "The Department of Homeland Security deployed approximately 2,000 federal agents to Minneapolis-St. Paul.",
                 type: "true",
-                source: "Researchers surveyed 12,346 adolescents aged 13-17 across the United States, United Kingdom, Canada, Australia, Germany, France, Spain, and Japan.",
-                explanation: "The study scope is correctly stated."
+                source: "A person briefed on the operation told The Associated Press the Department of Homeland Security plans to dispatch as many as 2,000 officers to the Minneapolis-St. Paul area.",
+                explanation: "Multiple sources confirm approximately 2,000 agents were deployed."
             },
             {
-                text: "Researchers recommend that all teenagers be banned from using social media after 8 PM.",
+                text: "Minnesota was targeted because it has one of the largest undocumented immigrant populations in the country.",
                 type: "false",
-                source: "The study authors suggested 'mindful usage patterns' and 'parental guidance' but made no specific policy recommendations about banning access.",
-                explanation: "No such ban was recommended by the researchers."
+                source: "The Trump administration chose to bring its most intense anti-immigrant operations to Minnesota despite more than half of U.S. states having larger undocumented populations.",
+                explanation: "Over half of US states actually have larger undocumented populations than Minnesota."
             },
             {
-                text: "Blue light from screens is the primary cause of sleep disruption according to the study.",
-                type: "misleading",
-                source: "While blue light was mentioned as one factor, the study emphasized psychological engagement and fear of missing out (FOMO) as equally significant contributors.",
-                explanation: "The study identified multiple factors, not primarily blue light."
-            },
-            {
-                text: "Teenagers who limited social media to under 1 hour reported the best sleep outcomes.",
+                text: "The DOJ is investigating Minnesota officials for obstruction after the state sued DHS over the raids.",
                 type: "true",
-                source: "Participants reporting less than 60 minutes of daily social media use showed the highest sleep quality scores across all measured metrics.",
-                explanation: "This finding is accurately represented from the study."
+                source: "The Department of Justice served grand jury subpoenas to Gov. Tim Walz's office, Attorney General Keith Ellison's office, and Minneapolis Mayor Jacob Frey's office. AG Ellison called it 'highly irregular' timing, given the state filed a January 12 lawsuit against DHS.",
+                explanation: "The DOJ investigation followed Minnesota's lawsuit against DHS."
+            },
+            {
+                text: "All 2,000 agents deployed were from ICE's Enforcement and Removal Operations division.",
+                type: "misleading",
+                source: "Roughly 75% came from ICE's Enforcement and Removal Operations. The force also included agents from Homeland Security Investigations, U.S. Customs and Border Protection, and specialized tactical units.",
+                explanation: "Only about 75% were from ICE ERO—the rest came from other agencies."
             }
         ]
     },
@@ -123,7 +123,8 @@ export function getTodaysGame() {
     const dayOfYear = Math.floor(
         (Date.now() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)
     );
-    const gameIndex = dayOfYear % gameData.length;
+    // Force ICE story (index 1) for testing - remove this line later
+    const gameIndex = 1; // dayOfYear % gameData.length;
     return {
         ...gameData[gameIndex],
         gameNumber: dayOfYear
